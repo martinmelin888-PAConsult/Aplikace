@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Atlas psích plemen – Průvodce světem psů</title>
+
+    <!-- PWA a mobilní meta tagy -->
+    <meta name="theme-color" content="#1E463A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Atlas psů">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Průvodce 60 psími plemeny včetně obřích a českých plemen.">
+
+    <!-- Ikona aplikace (inline SVG) a místo pro dynamický Manifest -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231E463A'/%3E%3Cg transform='translate(20, 20) scale(3.65)' fill='%23FAF7F2'%3E%3Cpath d='M12 10.5c-2.2 0-4.5 2.1-4.5 4.8 0 2.1 1.4 3.2 2.8 3.2 1 0 1.3-.4 1.7-.4s.7.4 1.7.4c1.4 0 2.8-1.1 2.8-3.2 0-2.7-2.3-4.8-4.5-4.8zm-5.6-.8c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5-2.7c1.1 0 2-.9 2-2.2S11 2.6 9.9 2.6s-2 .9-2 2.2.9 2.2 2 2.2zm4.2 0c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5 2.7c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2z'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231E463A'/%3E%3Cg transform='translate(20, 20) scale(3.65)' fill='%23FAF7F2'%3E%3Cpath d='M12 10.5c-2.2 0-4.5 2.1-4.5 4.8 0 2.1 1.4 3.2 2.8 3.2 1 0 1.3-.4 1.7-.4s.7.4 1.7.4c1.4 0 2.8-1.1 2.8-3.2 0-2.7-2.3-4.8-4.5-4.8zm-5.6-.8c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5-2.7c1.1 0 2-.9 2-2.2S11 2.6 9.9 2.6s-2 .9-2 2.2.9 2.2 2 2.2zm4.2 0c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5 2.7c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2z'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="manifest" id="pwa-manifest-link">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        surface: '#FFFFFF',
+                        forest: '#1E463A',
+                        'forest-light': '#2B5F4F',
+                        amberaccent: '#C96A32',
+                        'amberaccent-hover': '#B05723',
+                        giant: '#8C2F39',
+                        'giant-soft': '#F8EAEB',
+                        sand: '#EFE9DE',
+                        ink: '#1F2933',
+                        muted: '#5F6C7B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Jemný scrollbar pro seznam plemen */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F4EFE6;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CFC6B8;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #B0A595;
+        }
+
+        /* Skrytí scrollbaru u mobilních chipů */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animace načítání obrázku */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.985); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        /* Mobilní UX a safe-area podpora pro iOS/Android */
+        .safe-top {
+            padding-top: max(0.75rem, env(safe-area-inset-top));
+        }
+        .safe-bottom {
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        }
+        /* Zabránění automatickému zoomování na iOS při fokusu do inputu */
+        input[type="text"],
+        input[type="search"] {
+            font-size: 16px;
+        }
+        /* Minimální dotyková plocha */
+        .touch-target {
+            min-height: 44px;
+        }
+
+        /* Přepnutí na dvousloupcový režim od 900px */
+        @media (min-width: 900px) {
+            .app-layout-grid {
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 2rem;
+                align-items: start;
+            }
+            .desktop-col-8 {
+                grid-column: span 8 / span 8;
+            }
+            .desktop-col-4 {
+                grid-column: span 4 / span 4;
+                position: sticky;
+                top: 6rem;
+            }
+            .mobile-bottom-nav {
+                display: none !important;
+            }
+            .mobile-tab-panel {
+                display: flex !important;
+            }
+            aside.mobile-tab-panel {
+                display: block !important;
+            }
+            body {
+                padding-bottom: 0;
+            }
+        }
+
+        @media (max-width: 899px) {
+            body {
+                padding-bottom: calc(74px + env(safe-area-inset-bottom));
+            }
+            .mobile-hidden {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Hlavička aplikace -->
+    <header class="bg-surface/95 backdrop-blur-md border-b border-sand sticky top-0 z-30 safe-top">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shadow-sm shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 10.5c-2.2 0-4.5 2.1-4.5 4.8 0 2.1 1.4 3.2 2.8 3.2 1 0 1.3-.4 1.7-.4s.7.4 1.7.4c1.4 0 2.8-1.1 2.8-3.2 0-2.7-2.3-4.8-4.5-4.8zm-5.6-.8c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5-2.7c1.1 0 2-.9 2-2.2S11 2.6 9.9 2.6s-2 .9-2 2.2.9 2.2 2 2.2zm4.2 0c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5 2.7c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-forest leading-tight">Atlas psích plemen</h1>
+                    <p class="text-xs text-muted">Průvodce světem psů včetně obřích plemen</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+                <span class="px-3 py-1 rounded-full bg-cream border border-sand text-forest">
+                    Celkem: <span id="breed-count-badge">0</span> plemen
+                </span>
+                <span class="px-3 py-1 rounded-full bg-giant-soft border border-giant/20 text-giant">
+                    Obří: <span id="giant-count-badge">0</span>
+                </span>
+            </div>
+        </div>
+    </header>
+    <!-- Hlavní obsah – dvousloupcový responzivní layout (na mobilu < 900px přepínaný záložkami) -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1">
+        <div class="app-layout-grid">
+
+            <!-- LEVÝ (HLAVNÍ) SLOUPEC: Vyhledávání a detail plemene -->
+            <section id="panel-detail" class="desktop-col-8 mobile-tab-panel flex flex-col gap-5 sm:gap-6">
+
+                <!-- Vyhledávací panel s našeptávačem -->
+                <div class="bg-surface rounded-2xl p-4 sm:p-5 shadow-sm border border-sand">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <label for="breed-input" class="block text-sm font-semibold text-forest">
+                            Vyhledejte psí plemeno podle názvu
+                        </label>
+                        <button
+                            type="button"
+                            id="surprise-me-btn"
+                            class="touch-target text-xs font-semibold text-amberaccent hover:text-amberaccent-hover bg-cream hover:bg-sand/70 border border-sand px-4 py-2 rounded-full transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                            <span>Překvap mě</span>
+                        </button>
+                    </div>
+
+                    <form id="search-form" class="relative flex flex-col sm:flex-row gap-3" autocomplete="off">
+                        <div class="relative flex-1">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                            <input
+                                type="text"
+                                id="breed-input"
+                                placeholder="Např. Německá doga, Bernardýn, Bígl..."
+                                class="touch-target w-full pl-11 pr-11 py-3 rounded-xl border border-sand bg-cream/60 text-ink placeholder-muted/70 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition"
+                                aria-autocomplete="list"
+                                aria-controls="autocomplete-list"
+                            />
+                            <!-- Tlačítko pro vymazání vstupu -->
+                            <button
+                                type="button"
+                                id="clear-input-btn"
+                                title="Vymazat pole"
+                                class="hidden absolute inset-y-0 right-0 px-3.5 flex items-center text-muted hover:text-ink transition"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+
+                            <!-- Rozbalovací našeptávač (autocomplete) -->
+                            <ul
+                                id="autocomplete-list"
+                                role="listbox"
+                                class="hidden absolute left-0 right-0 mt-1.5 bg-surface border border-sand rounded-xl shadow-lg max-h-64 overflow-y-auto custom-scrollbar z-20 divide-y divide-sand/60"
+                            ></ul>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="touch-target px-6 py-3 rounded-xl bg-forest hover:bg-forest-light text-white font-semibold shadow-sm hover:shadow transition flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer active:scale-[0.98]"
+                        >
+                            <span>Zobrazit plemeno</span>
+                        </button>
+                    </form>
+                    <p class="mt-2 text-xs text-muted">
+                        Tip: Vyhledávání funguje i bez diakritiky (např. „nemecka doga“, „irsky vlkodav“ nebo „ceskoslovensky vlcak“).
+                    </p>
+                </div>
+
+                <!-- Chybový / informační box (pokud plemeno není nalezeno) -->
+                <div id="not-found-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 bg-amber-100 text-amber-800 rounded-xl shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-bold text-amber-950" id="not-found-title">Plemeno nebylo nalezeno</h3>
+                            <p class="text-sm text-amber-900/90 mt-1" id="not-found-text">
+                                V naší databázi toto plemeno bohužel nemáme. Zkuste vybrat některé z podobných plemen níže nebo ze seznamu v pravém sloupci.
+                            </p>
+                            <div id="suggestions-container" class="flex flex-wrap gap-2 mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Karta s detailem vybraného plemene -->
+                <article id="breed-card" class="bg-surface rounded-2xl shadow-sm border border-sand overflow-hidden">
+                    <!-- Sekce s fotografií -->
+                    <div class="relative bg-sand/50 aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden group">
+                        <!-- Loader během načítání fotky -->
+                        <div id="photo-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-sand/70 backdrop-blur-[2px] z-10 transition-opacity duration-200">
+                            <div class="w-10 h-10 border-4 border-forest/20 border-t-forest rounded-full animate-spin"></div>
+                            <span class="mt-3 text-xs font-medium text-forest">Načítám fotografii...</span>
+                        </div>
+
+                        <img
+                            id="breed-photo"
+                            src="https://placehold.co/960x540/EFE9DE/1E463A?text=Nacitam+fotografii..."
+                            alt="Fotografie vybraného plemene"
+                            class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+
+                        <!-- Spodní lišta přes fotku s tlačítkem "Další fotka" -->
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-4 sm:p-5 flex items-end justify-between gap-3">
+                            <div>
+                                <span id="breed-size-badge" class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-giant text-white shadow-sm mb-1.5">
+                                    Obří plemeno
+                                </span>
+                                <h2 id="breed-name-cs" class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-sm leading-tight">
+                                    Německá doga
+                                </h2>
+                                <p id="breed-name-en" class="text-sm text-white/90 font-medium drop-shadow-sm">
+                                    Great Dane
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                id="next-photo-btn"
+                                class="touch-target px-4 py-2.5 rounded-xl bg-amberaccent hover:bg-amberaccent-hover text-white text-sm font-semibold shadow-md hover:shadow-lg transition flex items-center gap-2 shrink-0 cursor-pointer active:scale-95"
+                                title="Načíst jinou fotografii tohoto plemene"
+                            >
+                                <svg id="refresh-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                <span>Další fotka</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Upozornění v případě, že plemeno nemá fotku v Dog CEO API nebo při výpadku -->
+                    <div id="photo-fallback-notice" class="hidden px-5 py-2.5 bg-cream border-b border-sand text-xs text-muted flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amberaccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+                        </svg>
+                        <span id="photo-fallback-text">Zobrazujeme ilustrační kartu plemene – živá fotografie v Dog CEO API momentálně není dostupná.</span>
+                    </div>
+
+                    <!-- Textová charakteristika a parametry plemene -->
+                    <div class="p-5 sm:p-6 space-y-6">
+                        <!-- Stručný popis a povaha -->
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-forest mb-2 flex items-center gap-2">
+                                <span class="w-1.5 h-4 rounded-full bg-amberaccent inline-block"></span>
+                                Povaha a charakteristika
+                            </h3>
+                            <p id="breed-description" class="text-sm sm:text-base text-ink/90 leading-relaxed">
+                                Načítám popis plemene...
+                            </p>
+                            <div id="breed-temperament-tags" class="flex flex-wrap gap-2 mt-3.5"></div>
+                        </div>
+
+                        <!-- Mřížka klíčových parametrů -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2 border-t border-sand">
+                            <div class="bg-cream rounded-xl p-3.5 border border-sand/80">
+                                <p class="text-[11px] font-semibold uppercase tracking-wide text-muted mb-1">Velikost</p>
+                                <p id="stat-size" class="text-sm sm:text-base font-bold text-forest">—</p>
+                            </div>
+                            <div class="bg-cream rounded-xl p-3.5 border border-sand/80">
+                                <p class="text-[11px] font-semibold uppercase tracking-wide text-muted mb-1">Váha</p>
+                                <p id="stat-weight" class="text-sm sm:text-base font-bold text-forest">—</p>
+                            </div>
+                            <div class="bg-cream rounded-xl p-3.5 border border-sand/80">
+                                <p class="text-[11px] font-semibold uppercase tracking-wide text-muted mb-1">Výška v kohoutku</p>
+                                <p id="stat-height" class="text-sm sm:text-base font-bold text-forest">—</p>
+                            </div>
+                            <div class="bg-cream rounded-xl p-3.5 border border-sand/80">
+                                <p class="text-[11px] font-semibold uppercase tracking-wide text-muted mb-1">Délka života</p>
+                                <p id="stat-lifespan" class="text-sm sm:text-base font-bold text-forest">—</p>
+                            </div>
+                        </div>
+
+                        <!-- Nároky na pohyb (vizuální stupnice) -->
+                        <div class="bg-cream/70 rounded-xl p-4 border border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-muted">Nároky na pohyb a aktivitu</p>
+                                <p id="stat-activity-text" class="text-sm font-bold text-ink mt-0.5">—</p>
+                            </div>
+                            <div class="flex items-center gap-1.5" id="activity-meter" aria-label="Úroveň nároků na pohyb">
+                                <!-- 5 indikačních dílků vygenerovaných pomocí JS -->
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- PRAVÝ SLOUPEC (POSTRANNÍ PANEL): Přehledný seznam plemen s filtry -->
+            <aside id="panel-list" class="desktop-col-4 mobile-tab-panel mobile-hidden bg-surface rounded-2xl shadow-sm border border-sand overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-sand bg-cream/40 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold text-forest">Seznam plemen</h2>
+                        <span class="text-xs font-semibold text-forest bg-surface px-2.5 py-1 rounded-full border border-sand">
+                            Zobrazeno: <span id="filtered-count">0</span>
+                        </span>
+                    </div>
+
+                    <!-- Rychlý filtr pro seznam plemen -->
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="sidebar-filter"
+                            placeholder="Filtrovat v seznamu..."
+                            class="touch-target w-full pl-9 pr-3 py-2.5 rounded-xl border border-sand bg-surface text-ink placeholder-muted/70 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition"
+                        />
+                    </div>
+
+                    <!-- Filtrační chipy podle velikosti -->
+                    <div id="size-filter-chips" class="flex flex-wrap gap-1.5" role="group" aria-label="Filtr podle velikosti plemene">
+                        <button type="button" data-size="Vše" class="size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-forest text-white shadow-sm">
+                            Vše
+                        </button>
+                        <button type="button" data-size="Obří" class="size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-giant-soft text-giant border border-giant/25 hover:bg-giant hover:text-white">
+                            Obří
+                        </button>
+                        <button type="button" data-size="Velké" class="size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-surface text-muted border border-sand hover:border-forest hover:text-forest">
+                            Velké
+                        </button>
+                        <button type="button" data-size="Střední" class="size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-surface text-muted border border-sand hover:border-forest hover:text-forest">
+                            Střední
+                        </button>
+                        <button type="button" data-size="Malé" class="size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-surface text-muted border border-sand hover:border-forest hover:text-forest">
+                            Malé
+                        </button>
+                        <button type="button" data-size="Trpasličí" class="size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-surface text-muted border border-sand hover:border-forest hover:text-forest">
+                            Trpasličí
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrollovatelný seznam -->
+                <ul id="breed-list" class="p-2.5 max-h-[60vh] lg:max-h-[560px] overflow-y-auto custom-scrollbar space-y-1.5">
+                    <!-- Položky vygeneruje JavaScript -->
+                </ul>
+
+                <div id="sidebar-empty" class="hidden p-6 text-center text-sm text-muted">
+                    Žádné plemeno neodpovídá zvoleným filtrům.
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Pevná spodní navigační lišta pro mobilní zařízení (< 900px) -->
+    <nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 bg-surface/95 backdrop-blur-md border-t border-sand shadow-[0_-4px_20px_rgba(0,0,0,0.06)] safe-bottom" aria-label="Hlavní mobilní navigace">
+        <div class="grid grid-cols-2 gap-2 px-3 pt-2 max-w-md mx-auto">
+            <button
+                type="button"
+                id="tab-btn-detail"
+                class="touch-target flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-bold bg-forest text-white shadow-sm transition cursor-pointer"
+                aria-pressed="true"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>Vyhledat &amp; Detail</span>
+            </button>
+
+            <button
+                type="button"
+                id="tab-btn-list"
+                class="touch-target flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-muted bg-cream border border-sand transition cursor-pointer"
+                aria-pressed="false"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+                <span>Seznam</span>
+                <span id="mobile-list-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-forest/10 text-forest">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Patička -->
+    <footer class="border-t border-sand bg-surface/60 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+            <p>Atlas psích plemen &bull; Fotografie poskytuje veřejné API <a href="https://dog.ceo/dog-api/" target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">Dog CEO API</a></p>
+            <p>Údaje o váze, výšce a délce života jsou orientační.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Rozšířená databáze 60 psích plemen ze všech kategorií velikosti:
+         * Obří, Velké, Střední, Malé a Trpasličí (včetně českých plemen).
+         * Vlastnost `apiPath` odpovídá endpointu Dog CEO API; pokud je null,
+         * aplikace rovnou zobrazí vkusný ilustrační placeholder.
+         */
+        const DOG_BREEDS = [
+            // --- OBŘÍ PLEMENA (16) ---
+            {
+                id: 'anglicky-mastif',
+                nameCs: 'Anglický mastif',
+                nameEn: 'English Mastiff',
+                apiPath: 'mastiff/english',
+                size: 'Obří',
+                weight: '68–100+ kg',
+                height: '70–76+ cm',
+                lifespan: '6–10 let',
+                activityLevel: 2,
+                activityText: 'Nízké až střední (klidný obr)',
+                temperament: ['Dobromyslný', 'Důstojný', 'Ochranný', 'Klidný'],
+                description: 'Jedno z nejtěžších psích plemen na světě s obrovskou silou a překvapivě něžnou duší. K rodině je oddaný a klidný, k cizím rezervovaný a spolehlivě hlídá bez zbytečného štěkání.'
+            },
+            {
+                id: 'argentinska-doga',
+                nameCs: 'Argentinská doga',
+                nameEn: 'Dogo Argentino',
+                apiPath: null,
+                size: 'Obří',
+                weight: '40–45 kg',
+                height: '60–68 cm',
+                lifespan: '9–15 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (atletická a silná)',
+                temperament: ['Odvážná', 'Věrná', 'Energická', 'Sebevědomá'],
+                description: 'Sněhobílý, mohutně osvalený pes vyšlechtěný v Argentině pro lov velké zvěře. Vyžaduje zkušeného a důsledného majitele, včasnou socializaci a dostatek pohybu.'
+            },
+            {
+                id: 'barzoj',
+                nameCs: 'Barzoj (Ruský chrt)',
+                nameEn: 'Borzoi',
+                apiPath: 'borzoi',
+                size: 'Obří',
+                weight: '30–48 kg',
+                height: '68–85 cm',
+                lifespan: '9–14 let',
+                activityLevel: 3,
+                activityText: 'Střední (sprinty i lenošení)',
+                temperament: ['Aristokratický', 'Klidný', 'Nezávislý', 'Něžný'],
+                description: 'Elegán s dlouhou hedvábnou srstí a šlechtickým vystupováním. Doma je tichý a nenápadný, venku se však dokáže proměnit v bleskurychlého lovce.'
+            },
+            {
+                id: 'bernardyn',
+                nameCs: 'Bernardýn',
+                nameEn: 'Saint Bernard',
+                apiPath: 'stbernard',
+                size: 'Obří',
+                weight: '55–90 kg',
+                height: '65–90 cm',
+                lifespan: '8–10 let',
+                activityLevel: 2,
+                activityText: 'Nízké až střední (rozvážný)',
+                temperament: ['Mírný', 'Trpělivý', 'Oddaný', 'Záchranářský'],
+                description: 'Legendární švýcarský záchranářský pes ze svatobernardského průsmyku. Navzdory své gigantické postavě je neobyčejně laskavý, trpělivý k dětem a má hluboký klid.'
+            },
+            {
+                id: 'bordeauxska-doga',
+                nameCs: 'Bordeauxská doga',
+                nameEn: 'Dogue de Bordeaux',
+                apiPath: null,
+                size: 'Obří',
+                weight: '45–65 kg',
+                height: '58–68 cm',
+                lifespan: '5–8 let',
+                activityLevel: 2,
+                activityText: 'Nízké až střední (silný strážce)',
+                temperament: ['Věrná', 'Vyrovnaná', 'Odvážná', 'Mazlivá'],
+                description: 'Starobylý francouzský mastif s typickou mohutnou hlavou a vráskami. Je to oddaný rodinný společník a nebojácný obránce, který miluje klid v kruhu svých blízkých.'
+            },
+            {
+                id: 'bullmastiff',
+                nameCs: 'Bullmastiff',
+                nameEn: 'Bullmastiff',
+                apiPath: 'mastiff/bull',
+                size: 'Obří',
+                weight: '45–60 kg',
+                height: '61–69 cm',
+                lifespan: '7–9 let',
+                activityLevel: 3,
+                activityText: 'Střední (pravidelné procházky)',
+                temperament: ['Nebojácný', 'Klidný', 'Poslušný', 'Spolehlivý'],
+                description: 'Původně šlechtěn jako pomocník hajných proti pytlákům. Spojuje sílu mastifa s hbitostí buldoka. K rodině je neobyčejně něžný, ale vždy připraven ji chránit.'
+            },
+            {
+                id: 'cane-corso',
+                nameCs: 'Cane Corso',
+                nameEn: 'Cane Corso',
+                apiPath: null,
+                size: 'Obří',
+                weight: '40–50 kg',
+                height: '60–68 cm',
+                lifespan: '9–12 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (atletický a pracovní)',
+                temperament: ['Vznešený', 'Inteligentní', 'Věrný', 'Ostražitý'],
+                description: 'Italský molosský pes s atletickou stavbou těla a bystrým úsudkem. Má přirozený ochranný instinkt, rychle se učí a potřebuje sebevědomého, laskavého vůdce.'
+            },
+            {
+                id: 'irsky-vlkodav',
+                nameCs: 'Irský vlkodav',
+                nameEn: 'Irish Wolfhound',
+                apiPath: 'wolfhound/irish',
+                size: 'Obří',
+                weight: '45–65 kg',
+                height: '71–86+ cm',
+                lifespan: '6–10 let',
+                activityLevel: 3,
+                activityText: 'Střední (potřebuje prostor)',
+                temperament: ['Něžný obr', 'Důstojný', 'Trpělivý', 'Přátelský'],
+                description: 'Nejvyšší psí plemeno na světě. Přestože kdysi lovil vlky, dnes je proslulý svou mírnou, tichou a dobromyslnou povahou. Zbožňuje pohodlí a společnost rodiny.'
+            },
+            {
+                id: 'kavkazsky-pastevecky-pes',
+                nameCs: 'Kavkazský pastevecký pes',
+                nameEn: 'Caucasian Shepherd Dog',
+                apiPath: null,
+                size: 'Obří',
+                weight: '50–90 kg',
+                height: '64–75 cm',
+                lifespan: '10–12 let',
+                activityLevel: 3,
+                activityText: 'Střední (teritoriální hlídač)',
+                temperament: ['Nezávislý', 'Odvážný', 'Ostražitý', 'Oddaný'],
+                description: 'Mohutný, hustě osrstěný pastevecký pes z Kavkazu. Je to mimořádně sebevědomý a nekompromisní hlídač, který se hodí výhradně pro zkušené chovatele se zahradou.'
+            },
+            {
+                id: 'leonberger',
+                nameCs: 'Leonberger',
+                nameEn: 'Leonberger',
+                apiPath: 'leonberg',
+                size: 'Obří',
+                weight: '45–77 kg',
+                height: '65–80 cm',
+                lifespan: '8–9 let',
+                activityLevel: 3,
+                activityText: 'Střední až vyšší (miluje vodu)',
+                temperament: ['Přátelský', 'Vyrovnaný', 'Rodinný', 'Odvážný'],
+                description: 'Impozantní pes se lví hřívou a černou maskou. Leonberger je vyhlášený svou trpělivostí k dětem, miluje plavání a dokáže být jak skvělým parťákem na túry, tak klidným hlídačem.'
+            },
+            {
+                id: 'nemecka-doga',
+                nameCs: 'Německá doga',
+                nameEn: 'Great Dane',
+                apiPath: 'dane/great',
+                size: 'Obří',
+                weight: '50–82 kg',
+                height: '72–86 cm',
+                lifespan: '7–10 let',
+                activityLevel: 3,
+                activityText: 'Střední (krátké svižné procházky)',
+                temperament: ['Apollo mezi psy', 'Přítulná', 'Něžná', 'Klidná'],
+                description: 'Přezdívaná „Apollo mezi psy“ pro svou ušlechtilou a harmonickou postavu. Navzdory obřím rozměrům je německá doga citlivý, mazlivý a velmi společenský rodinný pes.'
+            },
+            {
+                id: 'novofundlandsky-pes',
+                nameCs: 'Novofundlandský pes',
+                nameEn: 'Newfoundland',
+                apiPath: 'newfoundland',
+                size: 'Obří',
+                weight: '50–70 kg',
+                height: '66–71 cm',
+                lifespan: '8–10 let',
+                activityLevel: 3,
+                activityText: 'Střední (vynikající plavec)',
+                temperament: ['Laskavý', 'Trpělivý', 'Klidný', 'Záchranář'],
+                description: 'Mírný vodní obr s hustou nepromokavou srstí a plovacími blánami mezi prsty. Má vrozený záchranářský instinkt a je pověstný svou bezmeznou trpělivostí k dětem.'
+            },
+            {
+                id: 'pyrenejsky-horsky-pes',
+                nameCs: 'Pyrenejský horský pes',
+                nameEn: 'Great Pyrenees',
+                apiPath: 'pyrenees',
+                size: 'Obří',
+                weight: '40–60 kg',
+                height: '65–81 cm',
+                lifespan: '10–12 let',
+                activityLevel: 3,
+                activityText: 'Střední (klidný strážce stád)',
+                temperament: ['Vzácný klid', 'Nezávislý', 'Ochranný', 'Něžný'],
+                description: 'Nádherný bílý obr pocházející z Pyrenejí, kde po staletí chránil stáda ovcí před vlky a medvědy. Ke své rodině je laskavý a něžný, zároveň si však zachovává hrdou nezávislost.'
+            },
+            {
+                id: 'skotsky-jeleni-pes',
+                nameCs: 'Skotský jelení pes',
+                nameEn: 'Scottish Deerhound',
+                apiPath: 'deerhound/scottish',
+                size: 'Obří',
+                weight: '36–50 kg',
+                height: '71–80 cm',
+                lifespan: '8–11 let',
+                activityLevel: 4,
+                activityText: 'Vyšší (potřebuje volný běh)',
+                temperament: ['Důstojný', 'Jemný', 'Přátelský', 'Rychlý'],
+                description: 'Majestátní hrubosrstý chrt ze Skotské vysočiny, dříve využívaný k lovu jelenů. Doma je nesmírně jemný, tichý a zdvořilý společník.'
+            },
+            {
+                id: 'stredoasijsky-pastevecky-pes',
+                nameCs: 'Středoasijský pastevecký pes',
+                nameEn: 'Central Asian Shepherd Dog',
+                apiPath: null,
+                size: 'Obří',
+                weight: '45–80+ kg',
+                height: '65–78 cm',
+                lifespan: '10–12 let',
+                activityLevel: 3,
+                activityText: 'Střední (sebevědomý hlídač)',
+                temperament: ['Vyrovnaný', 'Nebojácný', 'Nezávislý', 'Ochranný'],
+                description: 'Známý také jako Alabai. Je to jedno z nejstarších přírodních plemen s vysokou inteligencí a odvahou. Přirozeně chrání své území i svěřenou rodinu.'
+            },
+            {
+                id: 'tibetska-doga',
+                nameCs: 'Tibetská doga',
+                nameEn: 'Tibetan Mastiff',
+                apiPath: 'mastiff/tibetan',
+                size: 'Obří',
+                weight: '45–75 kg',
+                height: '61–76 cm',
+                lifespan: '10–12 let',
+                activityLevel: 2,
+                activityText: 'Nízké až střední (noční hlídač)',
+                temperament: ['Důstojná', 'Nezávislá', 'Věrná', 'Ostražitá'],
+                description: 'Prastarý strážce tibetských klášterů s bohatou srstí a lví hřívou. Je hrdá, samostatná a potřebuje zkušeného majitele, který respektuje její povahu.'
+            },
+
+            // --- VELKÁ PLEMENA (16) ---
+            {
+                id: 'akita-inu',
+                nameCs: 'Akita Inu',
+                nameEn: 'Akita Inu',
+                apiPath: 'akita',
+                size: 'Velké',
+                weight: '32–59 kg',
+                height: '61–71 cm',
+                lifespan: '10–13 let',
+                activityLevel: 3,
+                activityText: 'Střední až vyšší (pravidelné procházky)',
+                temperament: ['Důstojná', 'Věrná', 'Nezávislá', 'Ostražitá'],
+                description: 'Ušlechtilé japonské plemeno známé svou hlubokou oddaností rodině a klidným, sebevědomým vystupováním. K cizím lidem bývá rezervovaná.'
+            },
+            {
+                id: 'aljassky-malamut',
+                nameCs: 'Aljašský malamut',
+                nameEn: 'Alaskan Malamute',
+                apiPath: 'malamute',
+                size: 'Velké',
+                weight: '34–45 kg',
+                height: '58–64 cm',
+                lifespan: '10–14 let',
+                activityLevel: 5,
+                activityText: 'Velmi vysoké (silný tažný pes)',
+                temperament: ['Přátelský', 'Vytrvalý', 'Smečkový', 'Důstojný'],
+                description: 'Nejsilnější ze severských tažných psů. Má hustou srst, obrovskou výdrž a velmi přátelský vztah k lidem. Miluje zimu a dlouhé horské túry.'
+            },
+            {
+                id: 'belgicky-ovcak-malinois',
+                nameCs: 'Belgický ovčák (Malinois)',
+                nameEn: 'Belgian Malinois',
+                apiPath: 'malinois',
+                size: 'Velké',
+                weight: '20–30 kg',
+                height: '56–66 cm',
+                lifespan: '12–14 let',
+                activityLevel: 5,
+                activityText: 'Extrémně vysoké (špičkový atlet)',
+                temperament: ['Inteligentní', 'Pracovitý', 'Rychlý', 'Odvážný'],
+                description: 'Elitní služební a sportovní pes s nevyčerpatelnou energií. Potřebuje každodenní intenzivní výcvik a úzký kontakt se zkušeným psovodem.'
+            },
+            {
+                id: 'bernsky-salasnicky-pes',
+                nameCs: 'Bernský salašnický pes',
+                nameEn: 'Bernese Mountain Dog',
+                apiPath: 'mountain/bernese',
+                size: 'Velké',
+                weight: '36–50 kg',
+                height: '58–70 cm',
+                lifespan: '7–10 let',
+                activityLevel: 3,
+                activityText: 'Střední (miluje túry i odpočinek)',
+                temperament: ['Přátelský', 'Klidný', 'Dobromyslný', 'Oddaný'],
+                description: 'Oblíbený švýcarský pes s nádhernou tříbarevnou srstí. Je známý svou vyrovnanou povahou a láskou k dětem i celé rodině.'
+            },
+            {
+                id: 'boxer',
+                nameCs: 'Boxer',
+                nameEn: 'Boxer',
+                apiPath: 'boxer',
+                size: 'Velké',
+                weight: '25–32 kg',
+                height: '53–63 cm',
+                lifespan: '10–12 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (veselý a energický)',
+                temperament: ['Hravý', 'Odvážný', 'Trpělivý', 'Věrný'],
+                description: 'Věčný optimista a klaun mezi psy. Boxer si zachovává štěněčí hravost až do vysokého věku a je spolehlivým ochráncem rodiny.'
+            },
+            {
+                id: 'ceskoslovensky-vlcak',
+                nameCs: 'Československý vlčák',
+                nameEn: 'Czechoslovakian Wolfdog',
+                apiPath: null,
+                size: 'Velké',
+                weight: '20–30 kg',
+                height: '60–68 cm',
+                lifespan: '12–16 let',
+                activityLevel: 5,
+                activityText: 'Velmi vysoké (vytrvalý a divoký)',
+                temperament: ['Věrný', 'Nedůvěřivý', 'Vytrvalý', 'Bystrý'],
+                description: 'Národní plemeno vzniklé křížením německého ovčáka a karpatského vlka. Vyniká vytrvalostí, smyslem pro smečku a vyžaduje zkušeného majitele.'
+            },
+            {
+                id: 'dalmatin',
+                nameCs: 'Dalmatin',
+                nameEn: 'Dalmatian',
+                apiPath: 'dalmatian',
+                size: 'Velké',
+                weight: '24–32 kg',
+                height: '54–62 cm',
+                lifespan: '11–13 let',
+                activityLevel: 5,
+                activityText: 'Velmi vysoké (vytrvalostní běžec)',
+                temperament: ['Energický', 'Společenský', 'Inteligentní', 'Vytrvalý'],
+                description: 'Nezaměnitelné plemeno s puntíkovanou srstí a atletickou postavou. Je ideálním parťákem pro běh, kolo a aktivní rodiny.'
+            },
+            {
+                id: 'dobrman',
+                nameCs: 'Dobrman',
+                nameEn: 'Doberman Pinscher',
+                apiPath: 'doberman',
+                size: 'Velké',
+                weight: '32–45 kg',
+                height: '63–72 cm',
+                lifespan: '10–13 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (sport a výcvik)',
+                temperament: ['Ostražitý', 'Nebojácný', 'Věrný', 'Inteligentní'],
+                description: 'Elegantní, svalnatý a nesmírně oddaný pes, který se ke své rodině chová něžně a citlivě. Excelentní pracovní i strážní plemeno.'
+            },
+            {
+                id: 'labradorsky-retrivr',
+                nameCs: 'Labradorský retrívr',
+                nameEn: 'Labrador Retriever',
+                apiPath: 'labrador',
+                size: 'Velké',
+                weight: '25–36 kg',
+                height: '55–62 cm',
+                lifespan: '10–13 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (miluje vodu a aport)',
+                temperament: ['Přátelský', 'Trpělivý', 'Inteligentní', 'Spolehlivý'],
+                description: 'Nejoblíbenější rodinný pes po celém světě. Pověstný svou laskavostí, chutí zavděčit se a láskou k vodě.'
+            },
+            {
+                id: 'nemecky-ovcak',
+                nameCs: 'Německý ovčák',
+                nameEn: 'German Shepherd',
+                apiPath: 'germanshepherd',
+                size: 'Velké',
+                weight: '22–40 kg',
+                height: '55–65 cm',
+                lifespan: '10–13 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (výcvik a pohyb)',
+                temperament: ['Věrný', 'Odvážný', 'Poslušný', 'Inteligentní'],
+                description: 'Všestranný pracovní pes, který vyniká jako záchranář, služební pes i oddaný rodinný strážce.'
+            },
+            {
+                id: 'rhodesky-ridgeback',
+                nameCs: 'Rhodéský ridgeback',
+                nameEn: 'Rhodesian Ridgeback',
+                apiPath: 'ridgeback/rhodesian',
+                size: 'Velké',
+                weight: '32–39 kg',
+                height: '61–69 cm',
+                lifespan: '10–12 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (vytrvalý sportovec)',
+                temperament: ['Důstojný', 'Věrný', 'Atletický', 'Rezervovaný'],
+                description: 'Jihoafrické plemeno typické pruhem opačně rostoucí srsti na hřbetě (ridge). Je klidný, inteligentní a miluje aktivní život.'
+            },
+            {
+                id: 'rotvajler',
+                nameCs: 'Rotvajler',
+                nameEn: 'Rottweiler',
+                apiPath: 'rottweiler',
+                size: 'Velké',
+                weight: '35–60 kg',
+                height: '56–69 cm',
+                lifespan: '8–10 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (silný a pracovitý)',
+                temperament: ['Sebevědomý', 'Klidný', 'Ochranný', 'Věrný'],
+                description: 'Mohutný, sebevědomý pes s vrozeným instinktem chránit svou rodinu. Při správné výchově je to klidný a mazlivý společník.'
+            },
+            {
+                id: 'samojed',
+                nameCs: 'Samojed',
+                nameEn: 'Samoyed',
+                apiPath: 'samoyed',
+                size: 'Velké',
+                weight: '16–30 kg',
+                height: '50–60 cm',
+                lifespan: '12–14 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (aktivní a veselý)',
+                temperament: ['Usměvavý', 'Přátelský', 'Společenský', 'Jemný'],
+                description: 'Severské plemeno proslulé svou bělostnou srstí a typickým „samojedím úsměvem“. Miluje lidi, děti i pohyb na čerstvém vzduchu.'
+            },
+            {
+                id: 'sibirsky-husky',
+                nameCs: 'Sibiřský husky',
+                nameEn: 'Siberian Husky',
+                apiPath: 'husky',
+                size: 'Velké',
+                weight: '16–27 kg',
+                height: '50–60 cm',
+                lifespan: '12–15 let',
+                activityLevel: 5,
+                activityText: 'Extrémně vysoké (tažný pes)',
+                temperament: ['Přátelský', 'Energetický', 'Nezávislý', 'Smečkový'],
+                description: 'Krásný severský pes s hustou srstí a pronikavýma očima. Potřebuje spoustu pohybu, pevné vedení a dobře zabezpečený pozemek.'
+            },
+            {
+                id: 'vymarsky-ohar',
+                nameCs: 'Výmarský ohař',
+                nameEn: 'Weimaraner',
+                apiPath: 'weimaraner',
+                size: 'Velké',
+                weight: '25–40 kg',
+                height: '57–70 cm',
+                lifespan: '10–13 let',
+                activityLevel: 5,
+                activityText: 'Velmi vysoké (vytrvalý lovec)',
+                temperament: ['Inteligentní', 'Elegantní', 'Přítulný', 'Energický'],
+                description: 'Přezdívaný „šedý duch“ pro svou stříbrnošedou srst. Atletický lovecký pes, který miluje pohyb i blízký kontakt s majitelem.'
+            },
+            {
+                id: 'zlaty-retrivr',
+                nameCs: 'Zlatý retrívr',
+                nameEn: 'Golden Retriever',
+                apiPath: 'retriever/golden',
+                size: 'Velké',
+                weight: '25–34 kg',
+                height: '51–61 cm',
+                lifespan: '10–12 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (miluje procházky i aport)',
+                temperament: ['Laskavý', 'Inteligentní', 'Spolehlivý', 'Přátelský'],
+                description: 'Jedno z nejmilejších plemen pro rodiny s dětmi. Vyniká trpělivostí, chutí učit se a touhou být vždy nablízku svým lidem.'
+            },
+
+            // --- STŘEDNÍ PLEMENA (13) ---
+            {
+                id: 'australsky-ovcak',
+                nameCs: 'Australský ovčák',
+                nameEn: 'Australian Shepherd',
+                apiPath: 'australian/shepherd',
+                size: 'Střední',
+                weight: '16–32 kg',
+                height: '46–58 cm',
+                lifespan: '12–15 let',
+                activityLevel: 5,
+                activityText: 'Velmi vysoké (sportovní pes)',
+                temperament: ['Inteligentní', 'Energický', 'Oddaný', 'Hravý'],
+                description: 'Vysoce inteligentní a neúnavný pracovní pes, který exceluje v agility, frisbee i poslušnosti.'
+            },
+            {
+                id: 'basenji',
+                nameCs: 'Basenji',
+                nameEn: 'Basenji',
+                apiPath: 'basenji',
+                size: 'Střední',
+                weight: '9–11 kg',
+                height: '40–43 cm',
+                lifespan: '13–14 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (živý a nezávislý)',
+                temperament: ['Neštěká', 'Čistotný', 'Bystrý', 'Nezávislý'],
+                description: 'Africký „pes, který neštěká“ – místo toho vydává zvuky podobné jódlování. Má kočičí povahu a je velmi čistotný.'
+            },
+            {
+                id: 'bigl',
+                nameCs: 'Bígl',
+                nameEn: 'Beagle',
+                apiPath: 'beagle',
+                size: 'Střední',
+                weight: '9–11 kg',
+                height: '33–40 cm',
+                lifespan: '12–15 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (miluje stopování)',
+                temperament: ['Veselý', 'Zvídavý', 'Společenský', 'Paličatý'],
+                description: 'Honič s neuvěřitelně dobrým čichem a veselou povahou. Miluje společnost lidí i jiných psů.'
+            },
+            {
+                id: 'border-kolie',
+                nameCs: 'Border kolie',
+                nameEn: 'Border Collie',
+                apiPath: 'collie/border',
+                size: 'Střední',
+                weight: '14–20 kg',
+                height: '46–56 cm',
+                lifespan: '12–15 let',
+                activityLevel: 5,
+                activityText: 'Extrémně vysoké (vyžaduje zaměstnání)',
+                temperament: ['Nejchytřejší', 'Rychlá', 'Poslušná', 'Pracovitá'],
+                description: 'Považována za nejinteligentnější psí plemeno na světě. Ideální parťák pro aktivní majitele a psí sporty.'
+            },
+            {
+                id: 'bulterier',
+                nameCs: 'Bulteriér',
+                nameEn: 'Bull Terrier',
+                apiPath: 'bullterrier',
+                size: 'Střední',
+                weight: '22–35 kg',
+                height: '48–56 cm',
+                lifespan: '10–14 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (veselý silák)',
+                temperament: ['Odvážný', 'Hravý', 'Svéhlavý', 'Oddaný'],
+                description: 'Nezaměnitelný pes s vejčitou hlavou a obrovským smyslem pro humor. Má rád svou rodinu a potřebuje laskavou, ale pevnou výchovu.'
+            },
+            {
+                id: 'caucau',
+                nameCs: 'Čau-čau',
+                nameEn: 'Chow Chow',
+                apiPath: 'chow',
+                size: 'Střední',
+                weight: '20–32 kg',
+                height: '46–56 cm',
+                lifespan: '9–15 let',
+                activityLevel: 2,
+                activityText: 'Nízké (klidný a rozvážný)',
+                temperament: ['Nezávislý', 'Důstojný', 'Tichý', 'Věrný'],
+                description: 'Starobylé čínské plemeno s modročerným jazykem a hustou srstí. Je klidný, hrdý a k cizím lidem si udržuje odstup.'
+            },
+            {
+                id: 'kokrspanel',
+                nameCs: 'Kokršpaněl',
+                nameEn: 'Cocker Spaniel',
+                apiPath: 'spaniel/cocker',
+                size: 'Střední',
+                weight: '12–15 kg',
+                height: '38–41 cm',
+                lifespan: '12–15 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (veselý slídič)',
+                temperament: ['Veselý', 'Něžný', 'Energický', 'Přátelský'],
+                description: 'Šarmantní pes s dlouhýma ušima a věčně vrtícím ocasem. Zbožňuje aportování i mazlení na gauči.'
+            },
+            {
+                id: 'madarsky-ohar',
+                nameCs: 'Maďarský ohař (Vizsla)',
+                nameEn: 'Hungarian Vizsla',
+                apiPath: 'vizsla',
+                size: 'Střední',
+                weight: '20–30 kg',
+                height: '53–64 cm',
+                lifespan: '12–15 let',
+                activityLevel: 5,
+                activityText: 'Velmi vysoké (běžec a lovec)',
+                temperament: ['Přítulný', 'Energický', 'Učenlivý', 'Citlivý'],
+                description: 'Elegantní zrzavý ohař přezdívaný „pes na suchý zip“, protože chce být stále v těsné blízkosti svého majitele.'
+            },
+            {
+                id: 'pudl',
+                nameCs: 'Pudl',
+                nameEn: 'Poodle',
+                apiPath: 'poodle/standard',
+                size: 'Střední',
+                weight: '18–32 kg',
+                height: '45–60 cm',
+                lifespan: '12–15 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (chytrý a hravý)',
+                temperament: ['Inteligentní', 'Elegantní', 'Hravý', 'Učenlivý'],
+                description: 'Mimořádně inteligentní, atletický pes s kudrnatou srstí, která téměř nelíná. Skvělý pro rodiny i na psí sporty.'
+            },
+            {
+                id: 'shiba-inu',
+                nameCs: 'Shiba Inu',
+                nameEn: 'Shiba Inu',
+                apiPath: 'shiba',
+                size: 'Střední',
+                weight: '8–11 kg',
+                height: '35–41 cm',
+                lifespan: '12–15 let',
+                activityLevel: 3,
+                activityText: 'Střední (nezávislý průzkumník)',
+                temperament: ['Nezávislá', 'Čistotná', 'Bystrá', 'Ostražitá'],
+                description: 'Japonský liščí elegán se svéhlavou, kočičí povahou. Je čistotná, důstojná a vyžaduje trpělivou výchovu.'
+            },
+            {
+                id: 'shetlandsky-ovcak',
+                nameCs: 'Šeltie (Shetlandský ovčák)',
+                nameEn: 'Shetland Sheepdog',
+                apiPath: 'sheepdog/shetland',
+                size: 'Střední',
+                weight: '6–12 kg',
+                height: '33–41 cm',
+                lifespan: '12–14 let',
+                activityLevel: 4,
+                activityText: 'Vysoké (miluje agility)',
+                temperament: ['Inteligentní', 'Jemná', 'Oddaná', 'Hbitá'],
+                description: 'Vypadá jako zmenšená dlouhosrstá kolie. Je mimořádně vnímavá, snadno se učí a ráda spolupracuje se svým člověkem.'
+            },
+            {
+                id: 'welsh-corgi-pembroke',
+                nameCs: 'Welsh Corgi Pembroke',
+                nameEn: 'Pembroke Welsh Corgi',
+                apiPath: 'pembroke',
+                size: 'Střední',
+                weight: '10–14 kg',
+                height: '25–30 cm',
+                lifespan: '12–15 let',
+                activityLevel: 3,
+                activityText: 'Střední (čilý pastevec)',
+                temperament: ['Veselý', 'Chytrý', 'Odvážný', 'Společenský'],
+                description: 'Oblíbené plemeno britské královské rodiny. Navzdory krátkým nožkám je to překvapivě rychlý a pracovitý pastevecký pes.'
+            },
+            {
+                id: 'whippet',
+                nameCs: 'Vipet',
+                nameEn: 'Whippet',
+                apiPath: 'whippet',
+                size: 'Střední',
+                weight: '10–18 kg',
+                height: '44–51 cm',
+                lifespan: '12–15 let',
+                activityLevel: 3,
+                activityText: 'Střední (sprinter i gaučák)',
+                temperament: ['Něžný', 'Tichý', 'Rychlý', 'Přítulný'],
+                description: 'Štíhlý a elegantní chrt, který dokáže vyvinout rychlost přes 55 km/h. Doma je však mimořádně tichý a miluje teplo pod dekou.'
+            },
+
+            // --- MALÁ PLEMENA (10) ---
+            {
+                id: 'bichon-frise',
+                nameCs: 'Bišonek',
+                nameEn: 'Bichon Frise',
+                apiPath: 'frise/bichon',
+                size: 'Malé',
+                weight: '5–8 kg',
+                height: '23–30 cm',
+                lifespan: '12–15 let',
+                activityLevel: 2,
+                activityText: 'Nízké až střední (hravý)',
+                temperament: ['Veselý', 'Mazlivý', 'Nelíná', 'Společenský'],
+                description: 'Sněhobílý obláček s vždy dobrou náladou. Skvělý pes do bytu, který dobře vychází s dětmi i alergiky.'
+            },
+            {
+                id: 'bostonsky-terier',
+                nameCs: 'Bostonský teriér',
+                nameEn: 'Boston Terrier',
+                apiPath: 'bulldog/boston',
+                size: 'Malé',
+                weight: '4,5–11 kg',
+                height: '38–43 cm',
+                lifespan: '11–14 let',
+                activityLevel: 3,
+                activityText: 'Střední (přizpůsobivý)',
+                temperament: ['Gentleman', 'Přátelský', 'Inteligentní', 'Hravý'],
+                description: 'Přezdívaný „americký gentleman“ pro své elegantní černo-bílé zbarvení a zdvořilé chování. Skvělý městský společník.'
+            },
+            {
+                id: 'cesky-terier',
+                nameCs: 'Český teriér',
+                nameEn: 'Cesky Terrier',
+                apiPath: null,
+                size: 'Malé',
+                weight: '6–10 kg',
+                height: '25–32 cm',
+                lifespan: '12–15 let',
+                activityLevel: 3,
+                activityText: 'Střední (vyrovnaný teriér)',
+                temperament: ['Klidnější', 'Věrný', 'Sportovní', 'Přátelský'],
+                description: 'České národní plemeno vyšlechtěné Františkem Horákem. Je méně hlučný a vyrovnanější než jiní teriéři, skvělý pro rodinu.'
+            },
+            {
+                id: 'francouzsky-buldocek',
+                nameCs: 'Francouzský buldoček',
+                nameEn: 'French Bulldog',
+                apiPath: 'bulldog/french',
+                size: 'Malé',
+                weight: '8–14 kg',
+                height: '24–35 cm',
+                lifespan: '10–12 let',
+                activityLevel: 2,
+                activityText: 'Nízké (ideální do bytu)',
+                temperament: ['Přizpůsobivý', 'Mazlivý', 'Hravý', 'Společenský'],
+                description: 'Okouzlující společník s typickýma netopýříma ušima. Málo štěká a miluje lidskou blízkost.'
+            },
+            {
+                id: 'jack-russell-terier',
+                nameCs: 'Jack Russell teriér',
+                nameEn: 'Jack Russell Terrier',
+                apiPath: 'terrier/russell',
+                size: 'Malé',
+                weight: '5–8 kg',
+                height: '25–30 cm',
+                lifespan: '13–16 let',
+                activityLevel: 5,
+                activityText: 'Velmi vysoké (neúnavný)',
+                temperament: ['Živý', 'Odvážný', 'Chytrý', 'Sebevědomý'],
+                description: 'Malý pes s obrovskou zásobou energie a bystrou myslí. Potřebuje spoustu her a dostatek pohybu.'
+            },
+            {
+                id: 'jezevcik',
+                nameCs: 'Jezevčík',
+                nameEn: 'Dachshund',
+                apiPath: 'dachshund',
+                size: 'Malé',
+                weight: '4–12 kg',
+                height: '13–23 cm',
+                lifespan: '12–16 let',
+                activityLevel: 3,
+                activityText: 'Střední (pozor na páteř)',
+                temperament: ['Odvážný', 'Oddaný', 'Paličatý', 'Vynalézavý'],
+                description: 'Ikonické plemeno s dlouhým tělem. Statečný lovecký pes s vlastním názorem a milující povahou.'
+            },
+            {
+                id: 'kavalir-king-charles-spanel',
+                nameCs: 'Kavalír King Charles španěl',
+                nameEn: 'Cavalier King Charles Spaniel',
+                apiPath: 'spaniel/cavalier',
+                size: 'Malé',
+                weight: '5–8 kg',
+                height: '30–33 cm',
+                lifespan: '10–14 let',
+                activityLevel: 2,
+                activityText: 'Nízké až střední',
+                temperament: ['Laskavý', 'Něžný', 'Společenský', 'Klidný'],
+                description: 'Jedno z nejpřátelštějších společenských plemen. Miluje procházky stejně jako odpočinek na gauči.'
+            },
+            {
+                id: 'mops',
+                nameCs: 'Mops',
+                nameEn: 'Pug',
+                apiPath: 'pug',
+                size: 'Malé',
+                weight: '6–8 kg',
+                height: '25–30 cm',
+                lifespan: '12–15 let',
+                activityLevel: 1,
+                activityText: 'Nízké (společenský pohodář)',
+                temperament: ['Klidný', 'Šarmantní', 'Vtipný', 'Společenský'],
+                description: 'Malý pes s velkou osobností a roztomilými vráskami. Nekonfliktní, miluje lidskou společnost.'
+            },
+            {
+                id: 'shih-tzu',
+                nameCs: 'Shih-tzu',
+                nameEn: 'Shih Tzu',
+                apiPath: 'shihtzu',
+                size: 'Malé',
+                weight: '4–7 kg',
+                height: '20–28 cm',
+                lifespan: '12–16 let',
+                activityLevel: 2,
+                activityText: 'Nízké (ideální společník)',
+                temperament: ['Přátelský', 'Veselý', 'Společenský', 'Klidný'],
+                description: 'Starobylé tibetské plemeno šlechtěné pro společnost císařů. Miluje pozornost a skvěle vychází s dětmi.'
+            },
+            {
+                id: 'west-highland-white-terier',
+                nameCs: 'West highland white teriér',
+                nameEn: 'West Highland White Terrier',
+                apiPath: 'terrier/westhighland',
+                size: 'Malé',
+                weight: '7–10 kg',
+                height: '25–30 cm',
+                lifespan: '13–15 let',
+                activityLevel: 3,
+                activityText: 'Střední (čilý a hravý)',
+                temperament: ['Odvážný', 'Veselý', 'Sebevědomý', 'Věrný'],
+                description: 'Sněhobílý skotský teriér přezdívaný „westík“. Malý, ale sebevědomý pes, který rád objevuje svět.'
+            },
+
+            // --- TRPASLIČÍ PLEMENA (5) ---
+            {
+                id: 'civava',
+                nameCs: 'Čivava',
+                nameEn: 'Chihuahua',
+                apiPath: 'chihuahua',
+                size: 'Trpasličí',
+                weight: '1,5–3 kg',
+                height: '15–23 cm',
+                lifespan: '14–18 let',
+                activityLevel: 2,
+                activityText: 'Nízké až střední',
+                temperament: ['Odvážná', 'Živá', 'Oddaná', 'Ostražitá'],
+                description: 'Nejmenší psí plemeno na světě s velkým srdcem a překvapivě sebevědomou povahou.'
+            },
+            {
+                id: 'jorksirsky-terier',
+                nameCs: 'Jorkšírský teriér',
+                nameEn: 'Yorkshire Terrier',
+                apiPath: 'terrier/yorkshire',
+                size: 'Trpasličí',
+                weight: '2–3,2 kg',
+                height: '18–23 cm',
+                lifespan: '13–16 let',
+                activityLevel: 3,
+                activityText: 'Střední (hravý a čilý)',
+                temperament: ['Odvážný', 'Živý', 'Inteligentní', 'Mazlivý'],
+                description: 'Malý pes s hedvábnou srstí a duší velkého teriéra. Je velmi oddaný a rád se učí nové triky.'
+            },
+            {
+                id: 'maltesky-psik',
+                nameCs: 'Maltézský psík',
+                nameEn: 'Maltese',
+                apiPath: 'maltese',
+                size: 'Trpasličí',
+                weight: '2–4 kg',
+                height: '20–25 cm',
+                lifespan: '12–15 let',
+                activityLevel: 2,
+                activityText: 'Nízké (společenský)',
+                temperament: ['Něžný', 'Hravý', 'Společenský', 'Inteligentní'],
+                description: 'Drobné elegantní plemeno s dlouhou bílou hedvábnou srstí. Je milující, hravý a ideální do bytu.'
+            },
+            {
+                id: 'pomeranian',
+                nameCs: 'Pomeranian (Trpasličí špic)',
+                nameEn: 'Pomeranian',
+                apiPath: 'pomeranian',
+                size: 'Trpasličí',
+                weight: '1,5–3,2 kg',
+                height: '18–22 cm',
+                lifespan: '12–16 let',
+                activityLevel: 3,
+                activityText: 'Střední (čilý a bystrý)',
+                temperament: ['Živý', 'Extrovertní', 'Chytrý', 'Sebevědomý'],
+                description: 'Malá nadýchaná kulička s liščí tváří a velkým temperamentem. Miluje pozornost a snadno se učí povelům.'
+            },
+            {
+                id: 'prazsky-krysarik',
+                nameCs: 'Pražský krysařík',
+                nameEn: 'Prague Ratter',
+                apiPath: null,
+                size: 'Trpasličí',
+                weight: '1,5–3 kg',
+                height: '20–23 cm',
+                lifespan: '12–14 let',
+                activityLevel: 3,
+                activityText: 'Střední (mrštný a aktivní)',
+                temperament: ['Bystrý', 'Přítulný', 'Ostražitý', 'Mrštný'],
+                description: 'České národní plemeno s bohatou historií na královských dvorech. Drobounký, nesmírně čilý a věrný společník.'
+            }
+        ];
+
+        // Seřazení podle české abecedy (A-Ž)
+        DOG_BREEDS.sort((a, b) => a.nameCs.localeCompare(b.nameCs, 'cs'));
+
+        // Pomocná funkce: odstranění diakritiky a převod na malá písmena
+        function normalizeText(text) {
+            return (text || '')
+                .toString()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        // Elegantní SVG placeholder jako Data URI v případě, že fotka není dostupná
+        function getFallbackImageUrl(breed) {
+            const bgColor = breed.size === 'Obří' ? '8C2F39' : '1E463A';
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+                    <defs>
+                        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#${bgColor}" stop-opacity="0.92"/>
+                            <stop offset="100%" stop-color="#1E293B" stop-opacity="0.95"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="960" height="540" fill="url(#g)"/>
+                    <circle cx="480" cy="210" r="68" fill="#FFFFFF" fill-opacity="0.12"/>
+                    <g transform="translate(444, 174) scale(3)" fill="#FFFFFF" fill-opacity="0.88">
+                        <path d="M12 10.5c-2.2 0-4.5 2.1-4.5 4.8 0 2.1 1.4 3.2 2.8 3.2 1 0 1.3-.4 1.7-.4s.7.4 1.7.4c1.4 0 2.8-1.1 2.8-3.2 0-2.7-2.3-4.8-4.5-4.8zm-5.6-.8c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5-2.7c1.1 0 2-.9 2-2.2S11 2.6 9.9 2.6s-2 .9-2 2.2.9 2.2 2 2.2zm4.2 0c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5 2.7c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2z"/>
+                    </g>
+                    <text x="480" y="325" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="32" font-weight="700">${breed.nameCs}</text>
+                    <text x="480" y="362" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.75" font-family="Inter, sans-serif" font-size="18">${breed.nameEn} • ${breed.size} plemeno</text>
+                </svg>`
+            )}`;
+        }
+
+        // Stav aplikace
+        let currentBreed = null;
+        let activeSizeFilter = 'Vše';
+        let currentPhotoUrl = '';
+        // Mezipaměť pro přesně 3 fotografie ke každému plemeni (id plemene -> pole URL)
+        const breedPhotosCache = {};
+        let currentPhotoIndex = 0;
+
+        // DOM prvky
+        const breedCountBadge = document.getElementById('breed-count-badge');
+        const giantCountBadge = document.getElementById('giant-count-badge');
+        const filteredCountEl = document.getElementById('filtered-count');
+        const searchForm = document.getElementById('search-form');
+        const breedInput = document.getElementById('breed-input');
+        const clearInputBtn = document.getElementById('clear-input-btn');
+        const surpriseMeBtn = document.getElementById('surprise-me-btn');
+        const autocompleteList = document.getElementById('autocomplete-list');
+        const notFoundBox = document.getElementById('not-found-box');
+        const notFoundTitle = document.getElementById('not-found-title');
+        const suggestionsContainer = document.getElementById('suggestions-container');
+
+        const breedCard = document.getElementById('breed-card');
+        const breedPhoto = document.getElementById('breed-photo');
+        const photoLoader = document.getElementById('photo-loader');
+        const photoFallbackNotice = document.getElementById('photo-fallback-notice');
+        const photoFallbackText = document.getElementById('photo-fallback-text');
+        const nextPhotoBtn = document.getElementById('next-photo-btn');
+        const refreshIcon = document.getElementById('refresh-icon');
+
+        const breedSizeBadge = document.getElementById('breed-size-badge');
+        const breedNameCs = document.getElementById('breed-name-cs');
+        const breedNameEn = document.getElementById('breed-name-en');
+        const breedDescription = document.getElementById('breed-description');
+        const breedTemperamentTags = document.getElementById('breed-temperament-tags');
+        const statSize = document.getElementById('stat-size');
+        const statWeight = document.getElementById('stat-weight');
+        const statHeight = document.getElementById('stat-height');
+        const statLifespan = document.getElementById('stat-lifespan');
+        const statActivityText = document.getElementById('stat-activity-text');
+        const activityMeter = document.getElementById('activity-meter');
+
+        const sidebarFilter = document.getElementById('sidebar-filter');
+        const sizeChips = document.querySelectorAll('.size-chip');
+        const breedListEl = document.getElementById('breed-list');
+        const sidebarEmpty = document.getElementById('sidebar-empty');
+
+        // Mobilní záložky (< 900px)
+        const panelDetail = document.getElementById('panel-detail');
+        const panelList = document.getElementById('panel-list');
+        const tabBtnDetail = document.getElementById('tab-btn-detail');
+        const tabBtnList = document.getElementById('tab-btn-list');
+        const mobileListBadge = document.getElementById('mobile-list-badge');
+
+        /**
+         * Přepíná mezi kartou detailu a seznamem plemen na mobilních zařízeních (< 900px).
+         */
+        function switchMobileTab(tab) {
+            if (!panelDetail || !panelList || !tabBtnDetail || !tabBtnList) return;
+
+            const showDetail = tab === 'detail';
+            panelDetail.classList.toggle('mobile-hidden', !showDetail);
+            panelList.classList.toggle('mobile-hidden', showDetail);
+
+            tabBtnDetail.setAttribute('aria-pressed', String(showDetail));
+            tabBtnList.setAttribute('aria-pressed', String(!showDetail));
+
+            if (showDetail) {
+                tabBtnDetail.className = 'touch-target flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-bold bg-forest text-white shadow-sm transition cursor-pointer';
+                tabBtnList.className = 'touch-target flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-muted bg-cream border border-sand transition cursor-pointer';
+            } else {
+                tabBtnDetail.className = 'touch-target flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-muted bg-cream border border-sand transition cursor-pointer';
+                tabBtnList.className = 'touch-target flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-bold bg-forest text-white shadow-sm transition cursor-pointer';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Dynamicky vytvoří a připojí Web App Manifest pro instalaci aplikace (PWA).
+         */
+        function injectWebAppManifest() {
+            const manifestLink = document.getElementById('pwa-manifest-link');
+            if (!manifestLink) return;
+
+            const iconSvg = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231E463A'/%3E%3Cg transform='translate(20, 20) scale(3.65)' fill='%23FAF7F2'%3E%3Cpath d='M12 10.5c-2.2 0-4.5 2.1-4.5 4.8 0 2.1 1.4 3.2 2.8 3.2 1 0 1.3-.4 1.7-.4s.7.4 1.7.4c1.4 0 2.8-1.1 2.8-3.2 0-2.7-2.3-4.8-4.5-4.8zm-5.6-.8c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5-2.7c1.1 0 2-.9 2-2.2S11 2.6 9.9 2.6s-2 .9-2 2.2.9 2.2 2 2.2zm4.2 0c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2zm3.5 2.7c1.1 0 2-.9 2-2.2s-.9-2.2-2-2.2-2 .9-2 2.2.9 2.2 2 2.2z'/%3E%3C/g%3E%3C/svg%3E`;
+
+            const manifest = {
+                name: 'Atlas psích plemen',
+                short_name: 'Atlas psů',
+                description: 'Průvodce 60 psími plemeny včetně obřích a českých plemen.',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#FAF7F2',
+                theme_color: '#1E463A',
+                lang: 'cs',
+                icons: [
+                    { src: iconSvg, sizes: '192x192', type: 'image/svg+xml' },
+                    { src: iconSvg, sizes: '512x512', type: 'image/svg+xml' }
+                ]
+            };
+
+            try {
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                manifestLink.setAttribute('href', URL.createObjectURL(blob));
+            } catch (err) {
+                console.warn('Nepodařilo se vytvořit PWA manifest:', err);
+            }
+        }
+
+        /**
+         * Načte přesně 3 fotografie plemene z Dog CEO API (a uloží je do cache),
+         * nebo přepíná mezi nimi pomocí indexu 0–2.
+         */
+        async function loadBreedPhoto(breed, next = false) {
+            if (!breed || !breedPhoto) return;
+
+            const nextBtnLabel = nextPhotoBtn ? nextPhotoBtn.querySelector('span') : null;
+
+            if (photoLoader) {
+                photoLoader.classList.remove('opacity-0', 'pointer-events-none');
+            }
+            if (photoFallbackNotice) {
+                photoFallbackNotice.classList.add('hidden');
+            }
+            if (refreshIcon) {
+                refreshIcon.classList.add('rotate-180');
+                setTimeout(() => refreshIcon.classList.remove('rotate-180'), 350);
+            }
+
+            // Plemena bez vlastního endpointu v Dog CEO API – zobrazí přesnou ilustrační kartu
+            if (!breed.apiPath) {
+                breedPhoto.src = getFallbackImageUrl(breed);
+                breedPhoto.alt = `Ilustrační karta plemene ${breed.nameCs}`;
+                if (nextBtnLabel) {
+                    nextBtnLabel.textContent = 'Bez fotek';
+                }
+                if (photoFallbackNotice) {
+                    if (photoFallbackText) {
+                        photoFallbackText.textContent = `Pro plemeno ${breed.nameCs} momentálně není v Dog CEO API vlastní fotografie – zobrazujeme ilustrační kartu (aby nedocházelo k záměně s jiným plemenem).`;
+                    }
+                    photoFallbackNotice.classList.remove('hidden');
+                }
+                if (photoLoader) {
+                    photoLoader.classList.add('opacity-0', 'pointer-events-none');
+                }
+                return;
+            }
+
+            try {
+                let photos = breedPhotosCache[breed.id];
+
+                // Pokud ještě nemáme 3 fotografie v cache, stáhneme je z Dog CEO API
+                if (!photos || photos.length === 0) {
+                    const response = await fetch(`https://dog.ceo/api/breed/${breed.apiPath}/images/random/3`);
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+
+                    if (data.status === 'success' && Array.isArray(data.message) && data.message.length > 0) {
+                        photos = data.message.slice(0, 3);
+                        breedPhotosCache[breed.id] = photos;
+                        currentPhotoIndex = 0;
+                    } else {
+                        throw new Error('API nevrátilo platné fotografie');
+                    }
+                } else if (next) {
+                    // Cyklické přepínání mezi uloženými 3 fotografiemi (1 -> 2 -> 3 -> 1)
+                    currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+                } else {
+                    currentPhotoIndex = 0;
+                }
+
+                const nextUrl = photos[currentPhotoIndex];
+                if (nextBtnLabel) {
+                    nextBtnLabel.textContent = `Další fotka (${currentPhotoIndex + 1}/${photos.length})`;
+                }
+
+                const tempImg = new Image();
+                tempImg.onload = () => {
+                    currentPhotoUrl = nextUrl;
+                    breedPhoto.src = nextUrl;
+                    breedPhoto.alt = `Fotografie plemene ${breed.nameCs} (${breed.nameEn}) – ${currentPhotoIndex + 1} z ${photos.length}`;
+                    breedPhoto.classList.remove('fade-in');
+                    void breedPhoto.offsetWidth;
+                    breedPhoto.classList.add('fade-in');
+                    if (photoLoader) {
+                        photoLoader.classList.add('opacity-0', 'pointer-events-none');
+                    }
+                };
+                tempImg.onerror = () => {
+                    throw new Error('Obrázek se nepodařilo načíst');
+                };
+                tempImg.src = nextUrl;
+            } catch (err) {
+                console.warn('Chyba při načítání fotografie plemene:', err);
+                breedPhoto.src = getFallbackImageUrl(breed);
+                breedPhoto.alt = `Ilustrační karta plemene ${breed.nameCs}`;
+                if (nextBtnLabel) {
+                    nextBtnLabel.textContent = 'Další fotka';
+                }
+                if (photoFallbackNotice) {
+                    if (photoFallbackText) {
+                        photoFallbackText.textContent = 'Nepodařilo se načíst živou fotografii z Dog CEO API – zobrazujeme ilustrační kartu.';
+                    }
+                    photoFallbackNotice.classList.remove('hidden');
+                }
+                if (photoLoader) {
+                    photoLoader.classList.add('opacity-0', 'pointer-events-none');
+                }
+            }
+        }
+
+        /**
+         * Vykreslí kartu vybraného plemene a aktualizuje vstupní pole i aktivní položku v seznamu.
+         */
+        function selectBreed(breed, updateInput = true) {
+            currentBreed = breed;
+            notFoundBox.classList.add('hidden');
+            autocompleteList.classList.add('hidden');
+
+            if (updateInput) {
+                breedInput.value = breed.nameCs;
+                toggleClearButton();
+            }
+
+            // Zvýrazněný štítek pro obří plemena
+            if (breed.size === 'Obří') {
+                breedSizeBadge.className = 'inline-block px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-giant text-white shadow-sm mb-1.5';
+            } else {
+                breedSizeBadge.className = 'inline-block px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-forest shadow-sm mb-1.5';
+            }
+            breedSizeBadge.textContent = `${breed.size} plemeno`;
+
+            breedNameCs.textContent = breed.nameCs;
+            breedNameEn.textContent = breed.nameEn;
+            breedDescription.textContent = breed.description;
+
+            statSize.textContent = breed.size;
+            statSize.className = breed.size === 'Obří'
+                ? 'text-sm sm:text-base font-bold text-giant'
+                : 'text-sm sm:text-base font-bold text-forest';
+
+            statWeight.textContent = breed.weight;
+            statHeight.textContent = breed.height;
+            statLifespan.textContent = breed.lifespan;
+            statActivityText.textContent = breed.activityText;
+
+            // Štítky povahy
+            breedTemperamentTags.innerHTML = '';
+            breed.temperament.forEach(trait => {
+                const tag = document.createElement('span');
+                tag.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-sand/70 text-forest border border-sand';
+                tag.textContent = trait;
+                breedTemperamentTags.appendChild(tag);
+            });
+
+            // Indikátor nároků na pohyb (1–5)
+            activityMeter.innerHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                const dot = document.createElement('span');
+                dot.className = i <= breed.activityLevel
+                    ? 'w-7 h-2.5 rounded-full bg-amberaccent transition-all'
+                    : 'w-7 h-2.5 rounded-full bg-sand transition-all';
+                activityMeter.appendChild(dot);
+            }
+
+            highlightActiveInSidebar(breed.id);
+            loadBreedPhoto(breed, false);
+        }
+
+        /**
+         * Vyhledá plemeno podle dotazu (přesná nebo částečná shoda, bez diakritiky).
+         */
+        function handleSearch(query) {
+            const norm = normalizeText(query);
+            if (!norm) return;
+
+            let match = DOG_BREEDS.find(b =>
+                normalizeText(b.nameCs) === norm || normalizeText(b.nameEn) === norm
+            );
+            if (!match) {
+                match = DOG_BREEDS.find(b =>
+                    normalizeText(b.nameCs).startsWith(norm) || normalizeText(b.nameEn).startsWith(norm)
+                );
+            }
+            if (!match) {
+                match = DOG_BREEDS.find(b =>
+                    normalizeText(b.nameCs).includes(norm) || normalizeText(b.nameEn).includes(norm)
+                );
+            }
+
+            if (match) {
+                selectBreed(match, true);
+            } else {
+                showNotFoundSuggestions(query);
+            }
+        }
+
+        function showNotFoundSuggestions(query) {
+            autocompleteList.classList.add('hidden');
+            notFoundTitle.textContent = `Plemeno „${query.trim()}“ nebylo nalezeno`;
+            suggestionsContainer.innerHTML = '';
+
+            const norm = normalizeText(query);
+            const firstLetters = norm.slice(0, 2);
+
+            let suggestions = DOG_BREEDS.filter(b => {
+                const nameNorm = normalizeText(b.nameCs);
+                return (firstLetters.length >= 1 && nameNorm.startsWith(firstLetters[0])) ||
+                       norm.split(' ').some(word => word.length > 2 && nameNorm.includes(word));
+            }).slice(0, 5);
+
+            if (suggestions.length === 0) {
+                suggestions = DOG_BREEDS.slice(0, 4);
+            }
+
+            suggestions.forEach(breed => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-surface hover:bg-forest hover:text-white text-amber-950 border border-amber-300 hover:border-forest text-xs font-semibold transition cursor-pointer';
+                btn.textContent = breed.nameCs;
+                btn.addEventListener('click', () => selectBreed(breed, true));
+                suggestionsContainer.appendChild(btn);
+            });
+
+            notFoundBox.classList.remove('hidden');
+        }
+
+        function renderAutocomplete(query) {
+            const norm = normalizeText(query);
+            if (!norm) {
+                autocompleteList.classList.add('hidden');
+                return;
+            }
+
+            const matches = DOG_BREEDS.filter(b =>
+                normalizeText(b.nameCs).includes(norm) || normalizeText(b.nameEn).includes(norm)
+            ).slice(0, 8);
+
+            if (matches.length === 0) {
+                autocompleteList.classList.add('hidden');
+                return;
+            }
+
+            autocompleteList.innerHTML = '';
+            matches.forEach(breed => {
+                const li = document.createElement('li');
+                li.className = 'px-4 py-2.5 hover:bg-cream cursor-pointer flex items-center justify-between transition';
+                const badgeClass = breed.size === 'Obří'
+                    ? 'bg-giant-soft text-giant border border-giant/20'
+                    : 'bg-sand/70 text-muted';
+                li.innerHTML = `
+                    <div class="truncate pr-2">
+                        <span class="font-medium text-ink">${breed.nameCs}</span>
+                        <span class="text-xs text-muted ml-1.5">(${breed.nameEn})</span>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${badgeClass}">${breed.size}</span>
+                `;
+                li.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    selectBreed(breed, true);
+                });
+                autocompleteList.appendChild(li);
+            });
+
+            autocompleteList.classList.remove('hidden');
+        }
+
+        /**
+         * Vykreslí abecední seznam plemen v pravém sloupci podle textového filtru i vybrané velikosti.
+         */
+        function renderSidebarList(filterText = '') {
+            const norm = normalizeText(filterText);
+            const filtered = DOG_BREEDS.filter(b => {
+                const matchesText = normalizeText(b.nameCs).includes(norm) || normalizeText(b.nameEn).includes(norm);
+                const matchesSize = activeSizeFilter === 'Vše' || b.size === activeSizeFilter;
+                return matchesText && matchesSize;
+            });
+
+            filteredCountEl.textContent = filtered.length;
+            if (mobileListBadge) {
+                mobileListBadge.textContent = filtered.length;
+            }
+            breedListEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                sidebarEmpty.classList.remove('hidden');
+                return;
+            }
+            sidebarEmpty.classList.add('hidden');
+
+            filtered.forEach(breed => {
+                const li = document.createElement('li');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.breedId = breed.id;
+
+                const isActive = currentBreed && currentBreed.id === breed.id;
+                const isGiant = breed.size === 'Obří';
+
+                btn.className = isActive
+                    ? (isGiant
+                        ? 'touch-target w-full text-left px-3.5 py-2.5 rounded-xl bg-giant text-white shadow-sm flex items-center justify-between transition cursor-pointer'
+                        : 'touch-target w-full text-left px-3.5 py-2.5 rounded-xl bg-forest text-white shadow-sm flex items-center justify-between transition cursor-pointer')
+                    : 'touch-target w-full text-left px-3.5 py-2.5 rounded-xl text-ink hover:bg-cream flex items-center justify-between transition cursor-pointer';
+
+                const badgeClasses = isActive
+                    ? 'bg-white/20 text-white'
+                    : (isGiant ? 'bg-giant-soft text-giant border border-giant/20' : 'bg-sand/70 text-muted');
+
+                btn.innerHTML = `
+                    <div class="truncate pr-2">
+                        <div class="text-sm font-semibold truncate">${breed.nameCs}</div>
+                        <div class="text-[11px] truncate ${isActive ? 'text-white/80' : 'text-muted'}">${breed.nameEn}</div>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${badgeClasses}">
+                        ${breed.size}
+                    </span>
+                `;
+
+                btn.addEventListener('click', () => {
+                    selectBreed(breed, true);
+                    if (window.innerWidth < 900) {
+                        switchMobileTab('detail');
+                    }
+                });
+
+                li.appendChild(btn);
+                breedListEl.appendChild(li);
+            });
+        }
+
+        function updateSizeChipStyles() {
+            sizeChips.forEach(chip => {
+                const size = chip.dataset.size;
+                const isActive = size === activeSizeFilter;
+                if (isActive) {
+                    if (size === 'Obří') {
+                        chip.className = 'size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-giant text-white shadow-sm border border-giant';
+                    } else {
+                        chip.className = 'size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-forest text-white shadow-sm border border-forest';
+                    }
+                } else {
+                    if (size === 'Obří') {
+                        chip.className = 'size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-giant-soft text-giant border border-giant/25 hover:bg-giant hover:text-white';
+                    } else {
+                        chip.className = 'size-chip min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-surface text-muted border border-sand hover:border-forest hover:text-forest';
+                    }
+                }
+            });
+        }
+
+        function highlightActiveInSidebar(activeId) {
+            renderSidebarList(sidebarFilter.value);
+            const activeBtn = breedListEl.querySelector(`[data-breed-id="${activeId}"]`);
+            if (activeBtn) {
+                activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+        }
+
+        function toggleClearButton() {
+            if (breedInput.value.trim().length > 0) {
+                clearInputBtn.classList.remove('hidden');
+            } else {
+                clearInputBtn.classList.add('hidden');
+            }
+        }
+
+        // Event listenery
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleSearch(breedInput.value);
+        });
+
+        breedInput.addEventListener('input', () => {
+            toggleClearButton();
+            renderAutocomplete(breedInput.value);
+            notFoundBox.classList.add('hidden');
+        });
+
+        breedInput.addEventListener('focus', () => {
+            if (breedInput.value.trim().length > 0) {
+                renderAutocomplete(breedInput.value);
+            }
+        });
+
+        breedInput.addEventListener('blur', () => {
+            setTimeout(() => autocompleteList.classList.add('hidden'), 150);
+        });
+
+        clearInputBtn.addEventListener('click', () => {
+            breedInput.value = '';
+            toggleClearButton();
+            autocompleteList.classList.add('hidden');
+            breedInput.focus();
+        });
+
+        surpriseMeBtn.addEventListener('click', () => {
+            const pool = DOG_BREEDS.filter(b => !currentBreed || b.id !== currentBreed.id);
+            const randomBreed = pool[Math.floor(Math.random() * pool.length)];
+            selectBreed(randomBreed, true);
+        });
+
+        nextPhotoBtn.addEventListener('click', () => {
+            if (currentBreed) {
+                loadBreedPhoto(currentBreed, true);
+            }
+        });
+
+        sidebarFilter.addEventListener('input', () => {
+            renderSidebarList(sidebarFilter.value);
+        });
+
+        sizeChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                activeSizeFilter = chip.dataset.size;
+                updateSizeChipStyles();
+                renderSidebarList(sidebarFilter.value);
+            });
+        });
+
+        tabBtnDetail.addEventListener('click', () => switchMobileTab('detail'));
+        tabBtnList.addEventListener('click', () => switchMobileTab('list'));
+
+        // Inicializace aplikace při načtení stránky
+        window.addEventListener('DOMContentLoaded', () => {
+            injectWebAppManifest();
+            if (breedCountBadge) {
+                breedCountBadge.textContent = DOG_BREEDS.length;
+            }
+            if (giantCountBadge) {
+                giantCountBadge.textContent = DOG_BREEDS.filter(b => b.size === 'Obří').length;
+            }
+            updateSizeChipStyles();
+            renderSidebarList();
+
+            // Při prvním načtení zobrazit působivou Německou dogu
+            const defaultBreed = DOG_BREEDS.find(b => b.id === 'nemecka-doga') || DOG_BREEDS[0];
+            if (defaultBreed) {
+                selectBreed(defaultBreed, true);
+            }
+        });
+    </script>
+</body>
+</html>
